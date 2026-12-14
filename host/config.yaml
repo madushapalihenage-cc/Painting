@@ -1,0 +1,61 @@
+# Painting arm settings. All lengths are in millimetres.
+#
+# "Arm coordinates": origin on the shoulder axis, X to the right,
+# Y forward (away from you, toward the far edge of the paper).
+# "Sheet coordinates": origin at the top-left corner of the paper
+# (the far-left corner as you sit in front of it), X right, Y toward you.
+
+arm:
+  l1: 170                     # shoulder axis -> elbow axis
+  l2: 170                     # elbow axis -> brush tip
+  elbow_sign: -1              # which way the elbow bends (keep -1 unless you mirror the build)
+  shoulder_limits: [55, 235]  # usable shoulder angles (deg, 0 = pointing right, 90 = forward)
+  elbow_limits: [-165, 0]     # usable elbow angles (deg, 0 = straight)
+  serial_port: auto           # e.g. COM3 or /dev/ttyUSB0; "auto" picks the first ESP32-like port
+  baud: 115200
+
+tile:
+  width: 270                  # paintable area for one placement of the base
+  height: 190
+  y0: 70                      # distance from the shoulder axis to the near edge of the tile
+  overlap: 15                 # minimum overlap between neighbouring tiles
+  seam_stagger: 5             # zig-zag amplitude of the seam inside the overlap
+  seam_period: 24             # zig-zag period of the seam
+
+base:
+  # Pointer notches on the front edge of the base board (used to place the base on pencil marks).
+  pointer_left: [-100, 55]
+  pointer_right: [100, 55]
+  # Alignment crosses inside the tile: the brush tip is jogged onto these after each move.
+  align_a: [-110, 85]
+  align_b: [110, 85]
+  # Outline of the base board (460 x 150 mm), only used for the preview picture.
+  footprint: [[-230, 55], [230, 55], [230, -95], [-230, -95]]
+  park: [0, 150]              # where G28 sends the brush
+
+station:
+  water: [-195, 35]           # centre of the water cup
+  towel: [-170, 45]           # folded paper towel for wiping the brush
+  swirl_mm: 4                 # radius of the little circles made when dipping / rinsing
+
+paper_rgb: [248, 246, 238]    # colour of your paper (areas this colour are left unpainted)
+
+paints:                       # one entry per pan you will use; pan = position on the tray
+  - {name: lemon yellow,   rgb: [246, 221, 60],  pan: [165, 25]}
+  - {name: vermilion,      rgb: [226, 70, 45],   pan: [187, 25]}
+  - {name: ultramarine,    rgb: [45, 65, 170],   pan: [209, 25]}
+  - {name: sap green,      rgb: [70, 130, 55],   pan: [165, 50]}
+  - {name: burnt sienna,   rgb: [150, 80, 45],   pan: [187, 50]}
+  - {name: payne's grey,   rgb: [50, 55, 65],    pan: [209, 50]}
+
+painting:
+  brush_width: 4              # width of one brush stroke on the paper
+  hatch_spacing: 3.2          # distance between fill strokes (a bit less than the brush width)
+  paint_per_dip_mm: 150       # how far the brush paints before it goes back for more paint
+  min_stroke_mm: 2            # ignore tinier strokes than this
+  outline: true               # trace the edge of each colour area after filling it
+  travel_feed: 3000           # mm/min with the brush up
+  paint_feed: 1200            # mm/min with the brush down
+  brush_dwell_ms: 250         # wait for the brush servo after it moves
+  margin: 15                  # unpainted border around the sheet
+  refill: true                # false when using markers or pens: never dip or rinse
